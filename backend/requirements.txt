@@ -1,0 +1,1 @@
+fastapi==0.115.0\nuvicorn[standard]==0.30.6\npython-dotenv==1.0.1\npydantic==2.9.2\n

@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MathOcean - Belajar Bangun Ruang</title>
+
+    <style>
+      :root {
+        --blue: #78c7e8;
+        --deep: #287da8;
+        --navy: #20536d;
+        --pale: #eaf8ff;
+        --soft: #d5f0fa;
+        --white: #ffffff;
+        --text: #31566b;
+        --purple: #c9c5f4;
+        --pink: #ffdce8;
+        --yellow: #fff0bd;
+        --shadow: 0 12px 28px rgba(45, 119, 153, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        background: linear-gradient(180deg, #e9f8ff, #cdeeff);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+      }
+
+      header {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 16px 6%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        box-shadow: 0 4px 16px rgba(30, 100, 130, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+      }
+
+      .logo {
+        font-size: 25px;
+        font-weight: 900;
+        color: var(--deep);
+      }
+
+      .logo span {
+        color: #53b6d9;
+      }
+
+      nav {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      nav button {
+        padding: 10px 14px;
+        border-radius: 20px;
+        color: var(--deep);
+        background: #eaf8ff;
+        font-weight: bold;
+      }
+
+      nav button:hover,
+      nav button.active {
+        background: var(--blue);
+        color: white;
+      }
+
+      main {
+        width: min(1100px, 92%);
+        margin: 25px auto 60px;
+      }
+
+      .page {
+        display: none;
+        animation: appear 0.35s ease;
+      }
+
+      .page.active {
+        display: block;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero {
+        min-height: 330px;
+        border-radius: 30px;
+        padding: 45px;
+        background: linear-gradient(125deg, #8ed8f2, #c6efff 65%, #e5f8ff);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero h1 {
+        font-size: clamp(30px, 5vw, 48px);
+        color: #205d7c;
+        margin-bottom: 14px;
+      }
+
+      .hero p {
+        line-height: 1.7;
+        max-width: 560px;
+        margin-bottom: 20px;
+      }
+
+      .hero-art {
+        font-size: clamp(70px, 12vw, 130px);
+        filter: drop-shadow(8px 12px 5px rgba(30, 90, 120, 0.2));
+        animation: float 4s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-4deg);
+        }
+        50% {
+          transform: translateY(-17px) rotate(4deg);
+        }
+      }
+
+      .bubble {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.35);
+        animation: float 5s infinite ease-in-out;
+      }
+
+      .b1 {
+        width: 35px;
+        height: 35px;
+        right: 22%;
+        top: 15%;
+      }
+      .b2 {
+        width: 18px;
+        height: 18px;
+        right: 10%;
+        top: 65%;
+      }
+      .b3 {
+        width: 25px;
+        height: 25px;
+        right: 38%;
+        bottom: 12%;
+      }
+
+      .primary,
+      .secondary {
+        border-radius: 25px;
+        padding: 12px 20px;
+        font-weight: bold;
+        transition: 0.2s;
+      }
+
+      .primary {
+        background: #287fa8;
+        color: white;
+        box-shadow: 0 5px 0 #1c6386;
+      }
+
+      .primary:hover {
+        transform: translateY(-2px);
+      }
+
+      .secondary {
+        background: #e2f5fc;
+        color: #287da8;
+      }
+
+      .section-title {
+        margin: 30px 0 16px;
+        color: var(--deep);
+        font-size: 25px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.93);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+      }
+
+      .card h3 {
+        color: var(--deep);
+        margin: 9px 0;
+      }
+
+      .card p {
+        line-height: 1.65;
+      }
+
+      .card-icon {
+        font-size: 42px;
+        filter: drop-shadow(3px 5px 2px rgba(30, 90, 120, 0.15));
+      }
+
+      .animal-row {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 22px 0;
+      }
+
+      .animal {
+        font-size: 48px;
+        filter: drop-shadow(4px 6px 3px rgba(40, 100, 130, 0.2));
+        animation: float 3.5s ease-in-out infinite;
+      }
+
+      .animal:nth-child(even) {
+        animation-delay: 0.7s;
+      }
+
+      .panel {
+        background: white;
+        padding: 25px;
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        margin-bottom: 18px;
+        line-height: 1.8;
+      }
+
+      .panel h2,
+      .panel h3 {
+        color: var(--deep);
+        margin-bottom: 12px;
+      }
+
+      .formula {
+        background: #e9f8ff;
+        border-left: 5px solid #60bfdf;
+        padding: 15px;
+        border-radius: 12px;
+        margin: 12px 0;
+        font-weight: bold;
+        color: #225d7b;
+      }
+
+      .example {
+        background: #fff8df;
+        border-left: 5px solid #efcf69;
+        padding: 16px;
+        border-radius: 12px;
+        margin: 14px 0;
+      }
+
+      .tip {
+        background: #f0edff;
+        border-left: 5px solid #a49be8;
+        padding: 14px;
+        border-radius: 12px;
+        margin: 14px 0;
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0;
+      }
+
+      .tabs button {
+        padding: 10px 16px;
+        background: #e2f5fc;
+        color: var(--deep);
+        border-radius: 20px;
+        font-weight: bold;
+      }
+
+      .tabs button.active {
+        background: var(--deep);
+        color: white;
+      }
+
+      .material-content {
+        display: none;
+      }
+
+      .material-content.active {
+        display: block;
+      }
+
+      .quiz-question {
+        background: white;
+        padding: 20px;
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        margin-bottom: 16px;
+      }
+
+      .quiz-question h3 {
+        font-size: 17px;
+        margin-bottom: 12px;
+        color: var(--navy);
+      }
+
+      .option {
+        display: block;
+        padding: 11px 13px;
+        margin: 8px 0;
+        background: #edf8fc;
+        border-radius: 12px;
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+
+      .option:hover {
+        border-color: #78c7e8;
+      }
+
+      .option input {
+        margin-right: 8px;
+      }
+
+      .feedback {
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 10px;
+        display: none;
+        line-height: 1.6;
+      }
+
+      .correct {
+        background: #e4f8e9;
+        color: #267444;
+      }
+
+      .incorrect {
+        background: #fff0ed;
+        color: #a84b3e;
+      }
+
+      .result {
+        background: #e8f7ff;
+        padding: 22px;
+        border-radius: 18px;
+        margin: 20px 0;
+        display: none;
+        line-height: 1.8;
+      }
+
+      .progress {
+        height: 12px;
+        border-radius: 20px;
+        background: #dceef5;
+        overflow: hidden;
+        margin: 10px 0 20px;
+      }
+
+      .progress div {
+        height: 100%;
+        background: #55b8db;
+        width: 0;
+        transition: 0.3s;
+      }
+
+      .login-box {
+        max-width: 470px;
+        margin: 35px auto;
+        background: white;
+        border-radius: 25px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+      }
+
+      .login-box h1 {
+        color: var(--deep);
+        margin-bottom: 10px;
+      }
+
+      .login-box label {
+        display: block;
+        margin: 14px 0 6px;
+        font-weight: bold;
+      }
+
+      .login-box input {
+        width: 100%;
+        border: 2px solid #d8edf5;
+        padding: 12px;
+        border-radius: 12px;
+        outline: none;
+      }
+
+      .login-box input:focus {
+        border-color: var(--blue);
+      }
+
+      .login-box button {
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px;
+        color: #54849b;
+        font-size: 14px;
+      }
+
+      .small {
+        font-size: 13px;
+        color: #6b8c9d;
+      }
+
+      @media (max-width: 700px) {
+        header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        nav {
+          width: 100%;
+        }
+
+        nav button {
+          font-size: 12px;
+          padding: 8px 10px;
+        }
+
+        .hero {
+          padding: 25px;
+          min-height: 280px;
+        }
+
+        .hero-art {
+          font-size: 65px;
+        }
+
+        .hero p {
+          font-size: 14px;
+        }
+
+        .panel {
+          padding: 18px;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .hero {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .hero-art {
+          align-self: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header id="topbar" class="hidden">
+      <div class="logo">🐬 Math<span>Ocean</span></div>
+      <nav>
+        <button class="active" data-page="home">Beranda</button>
+        <button data-page="materi">Materi</button>
+        <button data-page="contoh">Contoh Soal</button>
+        <button data-page="latihan">Latihan</button>
+        <button data-page="pretest">Pretest</button>
+        <button data-page="posttest">Posttest</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- LOGIN -->
+      <section id="login" class="page active">
+        <div class="login-box">
+          <div style="text-align: center; font-size: 65px">🐠 🐙 🐢</div>
+          <h1>Selamat Datang di MathOcean!</h1>
+          <p>Petualangan belajar matematika di bawah laut dimulai di sini.</p>
+
+          <label for="studentName">Nama atau inisial peserta</label>
+          <input
+            id="studentName"
+            type="text"
+            placeholder="Masukkan nama atau inisial"
+          />
+
+          <label for="participantCode">Kode peserta</label>
+          <input
+            id="participantCode"
+            type="text"
+            placeholder="Masukkan kode peserta"
+          />
+
+          <label for="studentClass">Kelas</label>
+          <input id="studentClass" type="text" placeholder="Contoh: VIII A" />
+
+          <button class="primary" onclick="login()">
+            Mulai Petualangan 🌊
+          </button>
+          <p class="small" style="margin-top: 15px">
+            Gunakan kode peserta yang diberikan oleh peneliti atau guru.
+          </p>
+        </div>
+      </section>
+
+      <!-- BERANDA -->
+      <section id="home" class="page">
+        <div class="hero">
+          <div>
+            <h1>Halo, Penjelajah Laut! 🌊</h1>
+            <p>
+              Selamat datang di MathOcean. Mari menjelajahi dunia matematika
+              melalui bangun ruang sisi datar. Pelajari konsep, pahami rumus,
+              dan selesaikan tantangan seru di lautan ilmu!
+            </p>
+            <button class="primary" onclick="showPage('materi')">
+              Mulai Belajar
+            </button>
+          </div>
+          <div class="hero-art">🐬</div>
+          <div class="bubble b1"></div>
+          <div class="bubble b2"></div>
+          <div class="bubble b3"></div>
+        </div>
+
+        <div class="animal-row">
+          <span class="animal">🐢</span>
+          <span class="animal">🐠</span>
+          <span class="animal">🐙</span>
+          <span class="animal">🪼</span>
+          <span class="animal">🐳</span>
+          <span class="animal">🦀</span>
+        </div>
+
+        <h2 class="section-title">Peta Petualangan Belajar</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon">📘</div>
+            <h3>Materi Pembelajaran</h3>
+            <p>
+              Pelajari pengertian, unsur, dan rumus bangun ruang sisi datar.
+            </p>
+            <button class="secondary" onclick="showPage('materi')">
+              Buka Materi
+            </button>
+          </div>
+          <div class="card">
+            <div class="card-icon">🧮</div>
+            <h3>Contoh Soal</h3>
+            <p>Pelajari cara menyelesaikan soal dengan langkah-langkah.</p>
+            <button class="secondary" onclick="showPage('contoh')">
+              Lihat Contoh
+            </button>
+          </div>
+          <div class="card">
+            <div class="card-icon">✏️</div>
+            <h3>Latihan Soal</h3>
+            <p>Uji pemahaman melalui soal cerita bangun ruang gabungan.</p>
+            <button class="secondary" onclick="showPage('latihan')">
+              Mulai Latihan
+            </button>
+          </div>
+          <div class="card">
+            <div class="card-icon">🏆</div>
+            <h3>Evaluasi</h3>
+            <p>Kerjakan pretest dan posttest untuk mengetahui pemahamanmu.</p>
+            <button class="secondary" onclick="showPage('pretest')">
+              Mulai Pretest
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top: 22px">
+          <h2>Tujuan Pembelajaran 🎯</h2>
+          Setelah mempelajari materi ini, peserta didik diharapkan mampu:
+          <ol style="padding-left: 22px">
+            <li>
+              Mengidentifikasi unsur-unsur kubus, balok, prisma, dan limas.
+            </li>
+            <li>Menentukan luas permukaan bangun ruang sisi datar.</li>
+            <li>Menentukan volume bangun ruang sisi datar.</li>
+            <li>Menghitung luas permukaan dan volume bangun ruang gabungan.</li>
+            <li>
+              Menyelesaikan masalah kontekstual yang berkaitan dengan bangun
+              ruang gabungan.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- MATERI -->
+      <section id="materi" class="page">
+        <h1 class="section-title">📚 Materi Pembelajaran</h1>
+        <p>Jelajahi setiap bagian materi dengan memilih tombol berikut.</p>
+
+        <div class="tabs">
+          <button class="active" onclick="materialTab('pengantar', this)">
+            Pengantar
+          </button>
+          <button onclick="materialTab('kubus', this)">Kubus</button>
+          <button onclick="materialTab('balok', this)">Balok</button>
+          <button onclick="materialTab('prisma', this)">Prisma</button>
+          <button onclick="materialTab('limas', this)">Limas</button>
+          <button onclick="materialTab('gabungan', this)">
+            Bangun Gabungan
+          </button>
+        </div>
+
+        <div id="pengantar" class="material-content active">
+          <div class="panel">
+            <h2>1. Mengenal Bangun Ruang Sisi Datar</h2>
+            <p>
+              Bangun ruang sisi datar adalah bangun tiga dimensi yang seluruh
+              sisinya berupa bidang datar. Bangun ini mempunyai panjang, lebar,
+              dan tinggi sehingga memiliki volume.
+            </p>
+            <p>Contohnya adalah kubus, balok, prisma, dan limas.</p>
+            <div class="grid" style="margin-top: 18px">
+              <div class="card">
+                <div class="card-icon">🧊</div>
+                <h3>Kubus</h3>
+                <p>Memiliki enam sisi berbentuk persegi yang sama besar.</p>
+              </div>
+              <div class="card">
+                <div class="card-icon">📦</div>
+                <h3>Balok</h3>
+                <p>Memiliki enam sisi berbentuk persegi panjang.</p>
+              </div>
+              <div class="card">
+                <div class="card-icon">🔺</div>
+                <h3>Prisma</h3>
+                <p>Memiliki dua bidang alas dan tutup yang kongruen.</p>
+              </div>
+              <div class="card">
+                <div class="card-icon">⛺</div>
+                <h3>Limas</h3>
+                <p>Memiliki satu alas dan sisi tegak berbentuk segitiga.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>2. Perbedaan Luas Permukaan dan Volume</h2>
+            <p>
+              <b>Luas permukaan</b> adalah jumlah luas seluruh sisi luar bangun
+              ruang.
+            </p>
+            <p>
+              <b>Volume</b> adalah ukuran ruang yang dapat ditempati oleh suatu
+              bangun ruang.
+            </p>
+            <div class="tip">
+              Ingat: luas permukaan menggunakan satuan persegi, misalnya cm².
+              Volume menggunakan satuan kubik, misalnya cm³.
+            </div>
+          </div>
+        </div>
+
+        <div id="kubus" class="material-content">
+          <div class="panel">
+            <h2>🧊 Kubus</h2>
+            <p>
+              Kubus adalah bangun ruang yang memiliki enam sisi berbentuk
+              persegi sama besar.
+            </p>
+            <p><b>Unsur-unsur kubus:</b></p>
+            <ul style="padding-left: 22px">
+              <li>6 sisi berbentuk persegi.</li>
+              <li>12 rusuk sama panjang.</li>
+              <li>8 titik sudut.</li>
+              <li>Diagonal bidang dan diagonal ruang.</li>
+            </ul>
+            <div class="formula">Luas Permukaan = 6 × s²</div>
+            <div class="formula">Volume = s × s × s = s³</div>
+            <p>Keterangan: s adalah panjang rusuk kubus.</p>
+            <div class="example">
+              <b>Contoh:</b> Sebuah kubus memiliki rusuk 5 cm. Tentukan luas
+              permukaan dan volumenya. <br /><br />
+              LP = 6 × 5² = 6 × 25 = <b>150 cm²</b>
+              <br />
+              V = 5³ = <b>125 cm³</b>
+            </div>
+          </div>
+        </div>
+
+        <div id="balok" class="material-content">
+          <div class="panel">
+            <h2>📦 Balok</h2>
+            <p>
+              Balok adalah bangun ruang yang dibatasi oleh enam sisi berbentuk
+              persegi panjang.
+            </p>
+            <p><b>Unsur-unsur balok:</b></p>
+            <ul style="padding-left: 22px">
+              <li>6 sisi berbentuk persegi panjang.</li>
+              <li>12 rusuk.</li>
+              <li>8 titik sudut.</li>
+              <li>Memiliki tiga ukuran, yaitu panjang, lebar, dan tinggi.</li>
+            </ul>
+            <div class="formula">Luas Permukaan = 2(pl + pt + lt)</div>
+            <div class="formula">Volume = p × l × t</div>
+            <p>Keterangan: p = panjang, l = lebar, t = tinggi.</p>
+            <div class="example">
+              <b>Contoh:</b> Balok memiliki panjang 8 cm, lebar 4 cm, dan tinggi
+              3 cm. <br /><br />
+              LP = 2((8×4) + (8×3) + (4×3))
+              <br />
+              = 2(32 + 24 + 12)
+              <br />
+              = <b>136 cm²</b> <br /><br />
+              V = 8 × 4 × 3 = <b>96 cm³</b>
+            </div>
+          </div>
+        </div>
+
+        <div id="prisma" class="material-content">
+          <div class="panel">
+            <h2>🔷 Prisma</h2>
+            <p>
+              Prisma adalah bangun ruang yang memiliki dua sisi sejajar dan
+              kongruen sebagai alas dan tutup. Sisi tegaknya berbentuk persegi
+              panjang atau jajargenjang.
+            </p>
+            <p>
+              Prisma dapat memiliki alas berbentuk segitiga, segiempat,
+              segilima, dan sebagainya.
+            </p>
+            <div class="formula">Volume Prisma = Luas Alas × Tinggi Prisma</div>
+            <div class="formula">
+              Luas Permukaan = 2 × Luas Alas + Keliling Alas × Tinggi Prisma
+            </div>
+            <div class="example">
+              <b>Contoh prisma segitiga:</b>
+              <br />
+              Alas segitiga memiliki alas 6 cm dan tinggi 4 cm. Tinggi prisma 10
+              cm. Keliling alas segitiga 6 + 5 + 5 = 16 cm.
+              <br /><br />
+              Luas alas = ½ × 6 × 4 = 12 cm²
+              <br />
+              Volume = 12 × 10 = <b>120 cm³</b>
+              <br />
+              LP = 2(12) + 16(10) = <b>184 cm²</b>
+            </div>
+            <div class="tip">
+              Untuk menghitung luas permukaan prisma, pastikan keliling alas
+              diketahui.
+            </div>
+          </div>
+        </div>
+
+        <div id="limas" class="material-content">
+          <div class="panel">
+            <h2>⛺ Limas</h2>
+            <p>
+              Limas adalah bangun ruang yang memiliki satu sisi sebagai alas dan
+              sisi-sisi tegak berbentuk segitiga yang bertemu pada satu titik
+              puncak.
+            </p>
+            <div class="formula">Volume Limas = ⅓ × Luas Alas × Tinggi</div>
+            <div class="formula">
+              Luas Permukaan = Luas Alas + Jumlah Luas Seluruh Sisi Tegak
+            </div>
+            <div class="example">
+              <b>Contoh limas segiempat beraturan:</b>
+              <br />
+              Sisi alas 6 cm, tinggi sisi tegak (apotema) 5 cm, dan tinggi limas
+              4 cm.
+              <br /><br />
+              Luas alas = 6 × 6 = 36 cm²
+              <br />
+              Luas satu segitiga = ½ × 6 × 5 = 15 cm²
+              <br />
+              LP = 36 + 4(15) = <b>96 cm²</b>
+              <br />
+              Volume = ⅓ × 36 × 4 = <b>48 cm³</b>
+            </div>
+            <div class="tip">
+              Tinggi sisi tegak untuk menghitung luas permukaan berbeda dengan
+              tinggi tegak limas untuk menghitung volume.
+            </div>
+          </div>
+        </div>
+
+        <div id="gabungan" class="material-content">
+          <div class="panel">
+            <h2>🏰 Bangun Ruang Sisi Datar Gabungan</h2>
+            <p>
+              Bangun ruang gabungan adalah bangun ruang yang terbentuk dari dua
+              bangun ruang atau lebih yang disatukan.
+            </p>
+            <p>
+              Contoh: gabungan kubus dan balok, prisma dan balok, atau limas dan
+              kubus.
+            </p>
+
+            <h3>Langkah menghitung volume</h3>
+            <ol style="padding-left: 22px">
+              <li>Identifikasi bangun penyusun.</li>
+              <li>Tentukan ukuran setiap bangun.</li>
+              <li>Hitung volume setiap bangun.</li>
+              <li>
+                Jumlahkan volume jika bangun saling menempel tanpa saling
+                tumpang tindih.
+              </li>
+            </ol>
+            <div class="formula">Volume Gabungan = V₁ + V₂ + V₃ + ...</div>
+
+            <h3>Langkah menghitung luas permukaan</h3>
+            <ol style="padding-left: 22px">
+              <li>Identifikasi semua sisi luar bangun gabungan.</li>
+              <li>Hitung luas permukaan setiap bangun secara terpisah.</li>
+              <li>Kurangi dua kali luas bidang yang saling menempel.</li>
+            </ol>
+            <div class="formula">
+              LP Gabungan = LP₁ + LP₂ − 2 × Luas Bidang Berimpit
+            </div>
+
+            <div class="example">
+              <b>Contoh:</b> Sebuah kubus dengan rusuk 4 cm diletakkan tepat di
+              atas balok berukuran 10 cm × 6 cm × 4 cm. Kedua bangun menempel
+              pada bidang persegi berukuran 4 cm × 4 cm. <br /><br />
+              Volume balok = 10 × 6 × 4 = 240 cm³
+              <br />
+              Volume kubus = 4³ = 64 cm³
+              <br />
+              Volume gabungan = 240 + 64 = <b>304 cm³</b> <br /><br />
+              LP balok = 2(10×6 + 10×4 + 6×4) = 248 cm²
+              <br />
+              LP kubus = 6 × 4² = 96 cm²
+              <br />
+              Luas bidang berimpit = 4 × 4 = 16 cm²
+              <br />
+              LP gabungan = 248 + 96 − 2(16)
+              <br />
+              = <b>312 cm²</b>
+            </div>
+            <div class="tip">
+              Mengapa luas bidang berimpit dikurangi dua kali? Karena bidang
+              yang menempel berada di bagian dalam gabungan, sehingga tidak
+              terlihat dari luar pada kedua bangun.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTOH SOAL -->
+      <section id="contoh" class="page">
+        <h1 class="section-title">🧮 Contoh Soal dan Pembahasan</h1>
+
+        <div class="panel">
+          <h2>Contoh 1: Gabungan Balok dan Kubus</h2>
+          <p>
+            Sebuah kotak berbentuk balok berukuran 12 cm × 8 cm × 5 cm. Di
+            atasnya diletakkan sebuah kubus dengan panjang rusuk 5 cm. Kubus
+            menempel pada bagian atas balok dengan bidang berukuran 5 cm × 5 cm.
+            Tentukan volume dan luas permukaan bangun gabungan!
+          </p>
+          <div class="example">
+            <b>Penyelesaian volume:</b><br />
+            V balok = 12 × 8 × 5 = 480 cm³<br />
+            V kubus = 5 × 5 × 5 = 125 cm³<br />
+            V gabungan = 480 + 125 = <b>605 cm³</b>
+          </div>
+          <div class="example">
+            <b>Penyelesaian luas permukaan:</b><br />
+            LP balok = 2(12×8 + 12×5 + 8×5)<br />
+            = 2(96 + 60 + 40) = 392 cm²<br />
+            LP kubus = 6 × 25 = 150 cm²<br />
+            Bidang berimpit = 5 × 5 = 25 cm²<br />
+            LP gabungan = 392 + 150 − 2(25)<br />
+            = <b>492 cm²</b>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Contoh 2: Gabungan Dua Balok</h2>
+          <p>
+            Dua balok disusun memanjang. Balok pertama berukuran 10 cm × 6 cm ×
+            4 cm dan balok kedua berukuran 5 cm × 6 cm × 4 cm. Keduanya menempel
+            pada bidang 6 cm × 4 cm. Hitung volume dan luas permukaan gabungan!
+          </p>
+          <div class="example">
+            V₁ = 10 × 6 × 4 = 240 cm³<br />
+            V₂ = 5 × 6 × 4 = 120 cm³<br />
+            V gabungan = 240 + 120 = <b>360 cm³</b>
+          </div>
+          <div class="example">
+            LP₁ = 2(60 + 40 + 24) = 248 cm²<br />
+            LP₂ = 2(30 + 20 + 24) = 148 cm²<br />
+            Bidang berimpit = 6 × 4 = 24 cm²<br />
+            LP gabungan = 248 + 148 − 2(24)<br />
+            = <b>348 cm²</b>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Contoh 3: Gabungan Kubus dan Limas</h2>
+          <p>
+            Sebuah limas segiempat diletakkan di atas kubus. Panjang rusuk kubus
+            6 cm. Alas limas tepat menutupi sisi atas kubus. Tinggi limas 4 cm
+            dan tinggi sisi tegaknya 5 cm. Tentukan volume dan luas permukaan
+            gabungan!
+          </p>
+          <div class="example">
+            Volume kubus = 6³ = 216 cm³<br />
+            Volume limas = ⅓ × (6 × 6) × 4 = 48 cm³<br />
+            Volume gabungan = 216 + 48 = <b>264 cm³</b>
+          </div>
+          <div class="example">
+            LP kubus = 6 × 6² = 216 cm²<br />
+            Alas limas tidak terlihat karena menempel pada kubus.<br />
+            Luas sisi tegak limas = 4 × (½ × 6 × 5) = 60 cm²<br />
+            LP gabungan = 216 − 36 + 60<br />
+            = <b>240 cm²</b>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Contoh 4: Bangun Gabungan dalam Kehidupan Sehari-hari</h2>
+          <p>
+            Sebuah monumen berbentuk balok dengan ukuran 4 m × 4 m × 6 m. Pada
+            bagian atasnya terdapat atap berbentuk limas segiempat dengan tinggi
+            3 m. Tinggi sisi tegak atap adalah 5 m. Tentukan volume seluruh
+            monumen!
+          </p>
+          <div class="example">
+            Volume balok = 4 × 4 × 6 = 96 m³<br />
+            Volume limas = ⅓ × (4 × 4) × 3 = 16 m³<br />
+            Volume monumen = 96 + 16 = <b>112 m³</b>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Contoh 5: Menentukan Ukuran dari Volume</h2>
+          <p>
+            Sebuah kubus memiliki volume 729 cm³. Tentukan panjang rusuk dan
+            luas permukaannya!
+          </p>
+          <div class="example">
+            V = s³<br />
+            729 = s³<br />
+            s = ∛729 = 9 cm<br />
+            LP = 6 × 9² = <b>486 cm²</b>
+          </div>
+        </div>
+      </section>
+
+      <!-- LATIHAN CERITA -->
+      <section id="latihan" class="page">
+        <h1 class="section-title">✏️ Latihan Soal Cerita</h1>
+        <p>
+          Kerjakan soal berikut pada buku atau kertas. Perhatikan informasi
+          ukuran dan langkah penyelesaiannya.
+        </p>
+
+        <div class="panel">
+          <h2>Soal 1: Akuarium Hias 🐠</h2>
+          <p>
+            Sebuah akuarium berbentuk balok berukuran panjang 40 cm, lebar 25
+            cm, dan tinggi 30 cm. Di dalam akuarium terdapat hiasan berbentuk
+            kubus dengan rusuk 10 cm.
+          </p>
+          <p><b>Pertanyaan:</b></p>
+          <ol style="padding-left: 22px">
+            <li>Berapa volume akuarium?</li>
+            <li>Berapa volume hiasan kubus?</li>
+            <li>Berapa volume ruang akuarium yang tidak ditempati hiasan?</li>
+          </ol>
+          <button class="secondary" onclick="toggleAnswer('answer1')">
+            Lihat Pembahasan
+          </button>
+          <div id="answer1" class="example hidden">
+            Volume akuarium = 40 × 25 × 30 = 30.000 cm³.<br />
+            Volume kubus = 10³ = 1.000 cm³.<br />
+            Ruang yang tidak ditempati = 30.000 − 1.000 = <b>29.000 cm³</b>.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Soal 2: Kotak Hadiah 🎁</h2>
+          <p>
+            Sebuah kotak hadiah berbentuk balok berukuran 20 cm × 15 cm × 10 cm.
+            Pada bagian atasnya ditempel sebuah kubus kecil dengan rusuk 5 cm.
+            Kubus menempel tepat pada satu bidang persegi.
+          </p>
+          <p>
+            <b>Pertanyaan:</b> Tentukan volume dan luas permukaan bangun
+            gabungan!
+          </p>
+          <button class="secondary" onclick="toggleAnswer('answer2')">
+            Lihat Pembahasan
+          </button>
+          <div id="answer2" class="example hidden">
+            V balok = 20 × 15 × 10 = 3.000 cm³.<br />
+            V kubus = 5³ = 125 cm³.<br />
+            V gabungan = <b>3.125 cm³</b>.<br /><br />
+            LP balok = 2(300 + 200 + 150) = 1.300 cm².<br />
+            LP kubus = 6 × 25 = 150 cm².<br />
+            Bidang berimpit = 25 cm².<br />
+            LP gabungan = 1.300 + 150 − 50 = <b>1.400 cm²</b>.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Soal 3: Menara Mainan 🏰</h2>
+          <p>
+            Sebuah mainan terdiri atas kubus dengan rusuk 8 cm dan limas
+            segiempat yang diletakkan tepat di atas kubus. Alas limas sama
+            dengan sisi atas kubus. Tinggi limas 3 cm.
+          </p>
+          <p><b>Pertanyaan:</b> Hitung volume mainan tersebut!</p>
+          <button class="secondary" onclick="toggleAnswer('answer3')">
+            Lihat Pembahasan
+          </button>
+          <div id="answer3" class="example hidden">
+            V kubus = 8³ = 512 cm³.<br />
+            V limas = ⅓ × 8 × 8 × 3 = 64 cm³.<br />
+            V gabungan = 512 + 64 = <b>576 cm³</b>.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Soal 4: Kolam Ikan 🐢</h2>
+          <p>
+            Sebuah kolam berbentuk balok memiliki panjang 3 m, lebar 2 m, dan
+            kedalaman 1 m. Pada bagian dasar kolam terdapat bangunan hiasan
+            berbentuk kubus dengan rusuk 0,5 m.
+          </p>
+          <p>
+            <b>Pertanyaan:</b> Berapa volume ruang kolam yang tidak ditempati
+            hiasan?
+          </p>
+          <button class="secondary" onclick="toggleAnswer('answer4')">
+            Lihat Pembahasan
+          </button>
+          <div id="answer4" class="example hidden">
+            V kolam = 3 × 2 × 1 = 6 m³.<br />
+            V hiasan = 0,5³ = 0,125 m³.<br />
+            Volume ruang tersisa = 6 − 0,125 = <b>5,875 m³</b>.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Soal 5: Prisma dan Balok 📐</h2>
+          <p>
+            Sebuah bangunan mini terdiri atas balok berukuran 12 cm × 8 cm × 6
+            cm dan prisma segitiga di atasnya. Alas segitiga prisma memiliki
+            alas 8 cm dan tinggi 3 cm. Panjang prisma 12 cm.
+          </p>
+          <p><b>Pertanyaan:</b> Tentukan volume bangun gabungan!</p>
+          <button class="secondary" onclick="toggleAnswer('answer5')">
+            Lihat Pembahasan
+          </button>
+          <div id="answer5" class="example hidden">
+            V balok = 12 × 8 × 6 = 576 cm³.<br />
+            Luas alas segitiga = ½ × 8 × 3 = 12 cm².<br />
+            V prisma = 12 × 12 = 144 cm³.<br />
+            V gabungan = 576 + 144 = <b>720 cm³</b>.
+          </div>
+        </div>
+      </section>
+
+      <!-- PRETEST -->
+      <section id="pretest" class="page">
+        <h1 class="section-title">📝 Pretest</h1>
+        <div class="panel">
+          <h2>Petunjuk Pengerjaan</h2>
+          <ul style="padding-left: 22px">
+            <li>Bacalah setiap soal dengan teliti.</li>
+            <li>Pilih satu jawaban yang paling tepat.</li>
+            <li>Kerjakan secara mandiri.</li>
+            <li>Setelah selesai, tekan tombol periksa jawaban.</li>
+          </ul>
+          <p class="small">
+            Pretest digunakan untuk mengetahui pemahaman awal sebelum
+            mempelajari materi.
+          </p>
+        </div>
+        <div id="pretestContainer"></div>
+        <button class="primary" onclick="gradeQuiz('pretest')">
+          Periksa Jawaban Pretest
+        </button>
+        <div id="pretestResult" class="result"></div>
+      </section>
+
+      <!-- POSTTEST -->
+      <section id="posttest" class="page">
+        <h1 class="section-title">🏆 Posttest</h1>
+        <div class="panel">
+          <h2>Petunjuk Pengerjaan</h2>
+          <ul style="padding-left: 22px">
+            <li>Baca soal dan informasi ukuran dengan teliti.</li>
+            <li>Pilih jawaban yang paling tepat.</li>
+            <li>Periksa kembali perhitungan sebelum mengumpulkan.</li>
+            <li>Tekan tombol periksa jawaban setelah selesai.</li>
+          </ul>
+          <p class="small">
+            Posttest digunakan untuk mengetahui pemahaman setelah mempelajari
+            materi.
+          </p>
+        </div>
+        <div id="posttestContainer"></div>
+        <button class="primary" onclick="gradeQuiz('posttest')">
+          Periksa Jawaban Posttest
+        </button>
+        <div id="posttestResult" class="result"></div>
+      </section>
+    </main>
+
+    <footer>
+      🌊 MathOcean | Belajar Matematika Menjadi Petualangan Menyenangkan 🐬
+    </footer>
+
+    <script>
+      let currentStudent = {
+        name: "",
+        code: "",
+        className: "",
+      };
+
+      function login() {
+        const name = document.getElementById("studentName").value.trim();
+        const code = document.getElementById("participantCode").value.trim();
+        const className = document.getElementById("studentClass").value.trim();
+
+        if (!name || !code || !className) {
+          alert(
+            "Mohon lengkapi nama/inisial, kode peserta, dan kelas terlebih dahulu.",
+          );
+          return;
+        }
+
+        currentStudent = { name, code, className };
+
+        document.getElementById("login").classList.remove("active");
+        document.getElementById("topbar").classList.remove("hidden");
+        showPage("home");
+      }
+
+      function showPage(pageId) {
+        document.querySelectorAll(".page").forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        const target = document.getElementById(pageId);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll("nav button").forEach((button) => {
+          button.classList.toggle("active", button.dataset.page === pageId);
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll("nav button").forEach((button) => {
+        button.addEventListener("click", () => showPage(button.dataset.page));
+      });
+
+      function materialTab(id, button) {
+        document.querySelectorAll(".material-content").forEach((content) => {
+          content.classList.remove("active");
+        });
+
+        document.querySelectorAll(".tabs button").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        document.getElementById(id).classList.add("active");
+        button.classList.add("active");
+      }
+
+      function toggleAnswer(id) {
+        document.getElementById(id).classList.toggle("hidden");
+      }
+
+      /*
+  Data soal:
+  answer adalah indeks pilihan yang benar, dimulai dari 0.
+  explanation berisi alasan dan perhitungan jawaban.
+*/
+
+      const quizzes = {
+        pretest: [
+          {
+            q: "Sebuah kubus memiliki panjang rusuk 4 cm. Volume kubus tersebut adalah ...",
+            options: ["16 cm³", "32 cm³", "64 cm³", "96 cm³"],
+            answer: 2,
+            explanation: "Volume kubus = s³ = 4³ = 64 cm³.",
+          },
+          {
+            q: "Luas permukaan kubus dengan rusuk 5 cm adalah ...",
+            options: ["25 cm²", "100 cm²", "125 cm²", "150 cm²"],
+            answer: 3,
+            explanation: "LP = 6 × s² = 6 × 25 = 150 cm².",
+          },
+          {
+            q: "Balok berukuran 8 cm × 4 cm × 3 cm. Volumenya adalah ...",
+            options: ["96 cm³", "64 cm³", "120 cm³", "144 cm³"],
+            answer: 0,
+            explanation: "V = p × l × t = 8 × 4 × 3 = 96 cm³.",
+          },
+          {
+            q: "Rumus volume prisma adalah ...",
+            options: [
+              "6 × s²",
+              "Luas alas × tinggi prisma",
+              "⅓ × luas alas × tinggi",
+              "2(pl + pt + lt)",
+            ],
+            answer: 1,
+            explanation: "Volume prisma = luas alas dikalikan tinggi prisma.",
+          },
+          {
+            q: "Rumus volume limas adalah ...",
+            options: [
+              "Luas alas × tinggi",
+              "6 × s²",
+              "⅓ × luas alas × tinggi",
+              "p × l × t",
+            ],
+            answer: 2,
+            explanation: "Volume limas = ⅓ × luas alas × tinggi limas.",
+          },
+          {
+            q: "Kubus dengan rusuk 3 cm memiliki volume ...",
+            options: ["9 cm³", "18 cm³", "27 cm³", "36 cm³"],
+            answer: 2,
+            explanation: "V = 3³ = 27 cm³.",
+          },
+          {
+            q: "Balok memiliki panjang 10 cm, lebar 5 cm, dan tinggi 2 cm. Volumenya ...",
+            options: ["50 cm³", "100 cm³", "150 cm³", "200 cm³"],
+            answer: 1,
+            explanation: "V = 10 × 5 × 2 = 100 cm³.",
+          },
+          {
+            q: "Satuan yang tepat untuk luas permukaan adalah ...",
+            options: ["cm", "cm²", "cm³", "liter"],
+            answer: 1,
+            explanation:
+              "Luas permukaan merupakan besaran luas, sehingga menggunakan satuan persegi.",
+          },
+          {
+            q: "Satuan yang tepat untuk volume adalah ...",
+            options: ["cm", "cm²", "cm³", "meter"],
+            answer: 2,
+            explanation:
+              "Volume menggunakan satuan kubik, misalnya cm³ atau m³.",
+          },
+          {
+            q: "Sebuah kubus memiliki rusuk 6 cm. Luas permukaannya adalah ...",
+            options: ["36 cm²", "144 cm²", "180 cm²", "216 cm²"],
+            answer: 3,
+            explanation: "LP = 6 × 6² = 216 cm².",
+          },
+          {
+            q: "Bangun ruang yang mempunyai dua alas kongruen dan sejajar adalah ...",
+            options: ["Limas", "Prisma", "Kubus saja", "Kerucut"],
+            answer: 1,
+            explanation:
+              "Prisma memiliki dua bidang alas dan tutup yang sejajar serta kongruen.",
+          },
+          {
+            q: "Sebuah limas memiliki luas alas 24 cm² dan tinggi 4 cm. Volumenya ...",
+            options: ["24 cm³", "32 cm³", "48 cm³", "96 cm³"],
+            answer: 1,
+            explanation: "V = ⅓ × 24 × 4 = 32 cm³.",
+          },
+          {
+            q: "Bangun ruang gabungan terbentuk dari ...",
+            options: [
+              "Satu garis saja",
+              "Dua bangun ruang atau lebih",
+              "Satu titik",
+              "Dua bangun datar saja",
+            ],
+            answer: 1,
+            explanation:
+              "Bangun ruang gabungan tersusun dari dua bangun ruang atau lebih.",
+          },
+          {
+            q: "Jika dua bangun ruang menempel, bidang yang saling menempel pada bagian dalam perlu ... saat menghitung luas permukaan gabungan.",
+            options: [
+              "Ditambahkan dua kali",
+              "Dikalikan tiga",
+              "Dikurangi dua kali",
+              "Tidak dihitung volumenya",
+            ],
+            answer: 2,
+            explanation:
+              "Bidang berimpit tidak tampak dari luar, sehingga luasnya dikurangi dua kali dari jumlah LP masing-masing.",
+          },
+          {
+            q: "Volume balok berukuran 6 cm × 4 cm × 5 cm adalah ...",
+            options: ["60 cm³", "100 cm³", "120 cm³", "150 cm³"],
+            answer: 2,
+            explanation: "V = 6 × 4 × 5 = 120 cm³.",
+          },
+        ],
+
+        posttest: [
+          {
+            q: "Sebuah kubus memiliki rusuk 7 cm. Volumenya adalah ...",
+            options: ["49 cm³", "147 cm³", "294 cm³", "343 cm³"],
+            answer: 3,
+            explanation: "V = 7³ = 343 cm³.",
+          },
+          {
+            q: "Luas permukaan kubus dengan rusuk 8 cm adalah ...",
+            options: ["256 cm²", "384 cm²", "512 cm²", "64 cm²"],
+            answer: 1,
+            explanation: "LP = 6 × 8² = 6 × 64 = 384 cm².",
+          },
+          {
+            q: "Balok memiliki ukuran 12 cm × 5 cm × 4 cm. Volumenya ...",
+            options: ["120 cm³", "180 cm³", "240 cm³", "300 cm³"],
+            answer: 2,
+            explanation: "V = 12 × 5 × 4 = 240 cm³.",
+          },
+          {
+            q: "Prisma memiliki luas alas 30 cm² dan tinggi 9 cm. Volumenya adalah ...",
+            options: ["90 cm³", "180 cm³", "270 cm³", "300 cm³"],
+            answer: 2,
+            explanation: "V = luas alas × tinggi = 30 × 9 = 270 cm³.",
+          },
+          {
+            q: "Limas memiliki luas alas 36 cm² dan tinggi 6 cm. Volumenya ...",
+            options: ["36 cm³", "72 cm³", "108 cm³", "216 cm³"],
+            answer: 2,
+            explanation:
+              "V = ⅓ × 36 × 6 = 72 cm³. Perhatikan: jawaban yang benar adalah 72 cm³.",
+            answer: 1,
+          },
+          {
+            q: "Sebuah kubus rusuknya 9 cm. Luas permukaannya ...",
+            options: ["81 cm²", "243 cm²", "486 cm²", "729 cm²"],
+            answer: 2,
+            explanation: "LP = 6 × 9² = 486 cm².",
+          },
+          {
+            q: "Balok berukuran 10 cm × 6 cm × 4 cm. Luas permukaannya adalah ...",
+            options: ["120 cm²", "248 cm²", "240 cm²", "200 cm²"],
+            answer: 1,
+            explanation: "LP = 2(60 + 40 + 24) = 248 cm².",
+          },
+          {
+            q: "Sebuah kubus rusuk 4 cm diletakkan di atas balok. Volume balok 200 cm³. Volume gabungannya adalah ...",
+            options: ["216 cm³", "224 cm³", "264 cm³", "280 cm³"],
+            answer: 2,
+            explanation:
+              "Volume kubus = 4³ = 64 cm³. Volume gabungan = 200 + 64 = 264 cm³.",
+          },
+          {
+            q: "Luas permukaan balok 200 cm² dan luas permukaan kubus 96 cm². Keduanya menempel pada bidang 4 cm × 4 cm. Luas permukaan gabungan adalah ...",
+            options: ["232 cm²", "264 cm²", "280 cm²", "296 cm²"],
+            answer: 1,
+            explanation: "LP gabungan = 200 + 96 − 2(16) = 264 cm².",
+          },
+          {
+            q: "Sebuah balok berukuran 15 cm × 10 cm × 5 cm. Volumenya ...",
+            options: ["500 cm³", "650 cm³", "750 cm³", "850 cm³"],
+            answer: 2,
+            explanation: "V = 15 × 10 × 5 = 750 cm³.",
+          },
+          {
+            q: "Sebuah limas memiliki luas alas 49 cm² dan tinggi 9 cm. Volumenya ...",
+            options: ["147 cm³", "196 cm³", "294 cm³", "441 cm³"],
+            answer: 1,
+            explanation:
+              "V = ⅓ × 49 × 9 = 147 cm³. Jadi jawaban yang benar adalah 147 cm³.",
+            answer: 0,
+          },
+          {
+            q: "Sebuah kubus memiliki volume 1.000 cm³. Panjang rusuknya adalah ...",
+            options: ["5 cm", "10 cm", "20 cm", "100 cm"],
+            answer: 1,
+            explanation: "Rusuk = ∛1.000 = 10 cm.",
+          },
+          {
+            q: "Dua balok masing-masing memiliki volume 120 cm³ dan 80 cm³. Jika disatukan tanpa tumpang tindih, volume gabungannya ...",
+            options: ["40 cm³", "120 cm³", "160 cm³", "200 cm³"],
+            answer: 3,
+            explanation: "Volume gabungan = 120 + 80 = 200 cm³.",
+          },
+          {
+            q: "Luas alas prisma 18 cm² dan tinggi prisma 10 cm. Volume prisma adalah ...",
+            options: ["90 cm³", "180 cm³", "280 cm³", "360 cm³"],
+            answer: 1,
+            explanation: "V = 18 × 10 = 180 cm³.",
+          },
+          {
+            q: "Sebuah kubus rusuk 4 cm diletakkan tepat di atas balok 10 cm × 6 cm × 4 cm. Luas permukaan gabungan adalah ...",
+            options: ["280 cm²", "312 cm²", "344 cm²", "376 cm²"],
+            answer: 1,
+            explanation:
+              "LP balok = 248 cm². LP kubus = 96 cm². Bidang berimpit = 16 cm². LP gabungan = 248 + 96 − 32 = 312 cm².",
+          },
+        ],
+      };
+
+      function renderQuiz(type) {
+        const container = document.getElementById(type + "Container");
+        const questions = quizzes[type];
+
+        container.innerHTML = "";
+
+        questions.forEach((question, index) => {
+          const wrapper = document.createElement("div");
+          wrapper.className = "quiz-question";
+
+          const title = document.createElement("h3");
+          title.textContent = index + 1 + ". " + question.q;
+          wrapper.appendChild(title);
+
+          question.options.forEach((option, optionIndex) => {
+            const label = document.createElement("label");
+            label.className = "option";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = type + "-question-" + index;
+            radio.value = optionIndex;
+
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(option));
+            wrapper.appendChild(label);
+          });
+
+          const feedback = document.createElement("div");
+          feedback.className = "feedback";
+          feedback.id = type + "-feedback-" + index;
+          wrapper.appendChild(feedback);
+
+          container.appendChild(wrapper);
+        });
+      }
+
+      function gradeQuiz(type) {
+        const questions = quizzes[type];
+        let score = 0;
+        let answered = 0;
+
+        questions.forEach((question, index) => {
+          const selected = document.querySelector(
+            'input[name="' + type + "-question-" + index + '"]:checked',
+          );
+
+          const feedback = document.getElementById(type + "-feedback-" + index);
+          feedback.style.display = "block";
+
+          if (!selected) {
+            feedback.className = "feedback incorrect";
+            feedback.textContent = "Belum dijawab. " + question.explanation;
+            return;
+          }
+
+          answered++;
+
+          if (Number(selected.value) === question.answer) {
+            score++;
+            feedback.className = "feedback correct";
+            feedback.textContent = "Benar! " + question.explanation;
+          } else {
+            feedback.className = "feedback incorrect";
+            feedback.textContent = "Belum tepat. " + question.explanation;
+          }
+        });
+
+        const finalScore = Math.round((score / questions.length) * 100);
+        const result = document.getElementById(type + "Result");
+
+        result.style.display = "block";
+        result.innerHTML = "";
+
+        const heading = document.createElement("h2");
+        heading.textContent =
+          type === "pretest" ? "Hasil Pretest" : "Hasil Posttest";
+
+        const info = document.createElement("p");
+        info.textContent =
+          "Peserta: " +
+          currentStudent.name +
+          " | Kode: " +
+          currentStudent.code +
+          " | Kelas: " +
+          currentStudent.className;
+
+        const scoreText = document.createElement("p");
+        scoreText.innerHTML =
+          "<b>Jawaban benar:</b> " +
+          score +
+          " dari " +
+          questions.length +
+          "<br><b>Soal terjawab:</b> " +
+          answered +
+          " dari " +
+          questions.length +
+          "<br><b>Nilai:</b> " +
+          finalScore;
+
+        const message = document.createElement("p");
+        message.textContent =
+          finalScore >= 85
+            ? "Hebat! Pemahamanmu sangat baik. 🌟"
+            : finalScore >= 70
+              ? "Bagus! Terus tingkatkan pemahamanmu. 🐬"
+              : finalScore >= 55
+                ? "Tetap semangat. Pelajari kembali bagian yang belum dipahami. 🐢"
+                : "Jangan menyerah. Coba pelajari kembali materi dan pembahasannya. 🐠";
+
+        result.appendChild(heading);
+        result.appendChild(info);
+        result.appendChild(scoreText);
+        result.appendChild(message);
+
+        result.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      renderQuiz("pretest");
+      renderQuiz("posttest");
+    </script>
+  </body>
+</html>
