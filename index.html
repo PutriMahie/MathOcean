@@ -4,7 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MathOcean - Belajar Bangun Ruang</title>
-
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
       :root {
         --blue: #78c7e8;
@@ -495,6 +502,99 @@
           align-self: center;
         }
       }
+    /* CHATBOT MATHOCEAN */
+.chatbot-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: #287da8;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.chatbot-box {
+  display: none;
+  position: fixed;
+  bottom: 85px;
+  right: 20px;
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  height: 420px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.chatbot-box.open {
+  display: flex;
+  flex-direction: column;
+}
+
+.chatbot-header {
+  background: #287da8;
+  color: white;
+  padding: 15px;
+  font-weight: bold;
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chatbot-message {
+  padding: 10px 12px;
+  border-radius: 12px;
+  max-width: 85%;
+  font-size: 14px;
+}
+
+.chatbot-message.bot {
+  background: #eaf8ff;
+  align-self: flex-start;
+}
+
+.chatbot-message.user {
+  background: #287da8;
+  color: white;
+  align-self: flex-end;
+}
+
+.chatbot-input-area {
+  display: flex;
+  padding: 10px;
+  gap: 6px;
+  border-top: 1px solid #ddd;
+}
+
+.chatbot-input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.chatbot-input-area button {
+  background: #287da8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
     </style>
   </head>
 
@@ -1560,6 +1660,82 @@
 
       renderQuiz("pretest");
       renderQuiz("posttest");
+    const SUPABASE_FUNCTION_URL = "https://lmbztxtoihpcjlxzotqa.supabase.co/functions/v1/mathocean-ai";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_d0DRefQt3dLZF1zTq6CsNg_FTMx8iO6";
+
+function toggleChatbot() {
+  document.getElementById("chatbotBox").classList.toggle("open");
+}
+
+function addChatMessage(message, sender) {
+  const messages = document.getElementById("chatMessages");
+  const bubble = document.createElement("div");
+  bubble.className = "chatbot-message " + sender;
+  bubble.innerHTML = marked.parse(message);
+  messages.appendChild(bubble);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+async function sendChatMessage() {
+  const input = document.getElementById("chatInput");
+  const question = input.value.trim();
+  if (!question) return;
+
+  addChatMessage(question, "user");
+  input.value = "";
+
+  const loadingId = "chat-loading-" + Date.now();
+  const messages = document.getElementById("chatMessages");
+  const loading = document.createElement("div");
+  loading.id = loadingId;
+  loading.className = "chatbot-message bot";
+  loading.textContent = "MathOcean sedang berpikir... 🌊";
+  messages.appendChild(loading);
+
+  try {
+    const response = await fetch(SUPABASE_FUNCTION_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY
+      },
+      body: JSON.stringify({
+        messages: [{ role: "user", content: question }]
+      })
+    });
+
+    const data = await response.json();
+    document.getElementById(loadingId)?.remove();
+
+    if (!response.ok) throw new Error(data.error || "Terjadi kesalahan.");
+
+    addChatMessage(data.reply || "Maaf, AI belum memberikan jawaban.", "bot");
+  } catch (error) {
+    document.getElementById(loadingId)?.remove();
+    addChatMessage("Maaf, chatbot belum dapat terhubung. Coba lagi, ya.", "bot");
+    console.error(error);
+  }
+}
     </script>
-  </body>
+  <!-- CHATBOT MATHOCEAN -->
+<button class="chatbot-toggle" onclick="toggleChatbot()">🐬 Tanya AI</button>
+
+<div class="chatbot-box" id="chatbotBox">
+  <div class="chatbot-header">
+    🐬 MathOcean AI Tutor
+    <button onclick="toggleChatbot()" style="float:right;background:none;color:white;border:none;cursor:pointer;">✕</button>
+  </div>
+
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chatbot-message bot">
+      Halo, teman MathOcean! 🌊 Ada yang ingin kamu tanyakan tentang bangun ruang?
+    </div>
+  </div>
+
+  <div class="chatbot-input-area">
+    <input type="text" id="chatInput" placeholder="Tulis pertanyaanmu..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+    <button onclick="sendChatMessage()">Kirim</button>
+  </div>
+</div>
+</body>
 </html>
